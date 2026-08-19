@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>buat kamu, sayanggg 🤍</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 205, 220, .65), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(255, 225, 235, .8), transparent 40%),
+        linear-gradient(135deg, #fff7fa, #ffeef4);
+      color: #5b4850;
+      padding: 22px 14px 40px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow: 0 15px 45px rgba(190,105,135,.14);
+      position: relative;
+      z-index: 2;
+    }
+
+    .heart {
+      text-align: center;
+      font-size: 48px;
+      animation: heartbeat 1.7s infinite;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #d66f94;
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #a78390;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .music-box {
+      background: linear-gradient(135deg,#fff0f5,#fff8fa);
+      border: 1px solid #f7d7e2;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .music-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #c55f84;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: .2s ease;
+    }
+
+    .music-button,
+    .read-button {
+      border-radius: 50px;
+      padding: 11px 17px;
+      color: white;
+      background: linear-gradient(135deg,#dc789c,#c95e87);
+      box-shadow: 0 7px 18px rgba(201,94,135,.2);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .music-button:hover,
+    .read-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .volume {
+      width: 100%;
+      accent-color: #d86f94;
+    }
+
+    .read-area {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .read-button.secondary {
+      background: #fff;
+      color: #c95f85;
+      border: 1px solid #efc8d6;
+      box-shadow: none;
+    }
+
+    .text {
+      font-size: 15.5px;
+      line-height: 1.95;
+    }
+
+    .paragraph {
+      padding: 11px 12px;
+      margin-bottom: 13px;
+      border-radius: 15px;
+      transition: .35s ease;
+    }
+
+    .paragraph.active {
+      background: rgba(255,215,228,.58);
+      box-shadow: 0 5px 18px rgba(210,110,145,.08);
+      color: #513d46;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #cf718f;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .small-note {
+      text-align: center;
+      color: #aa8994;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 20px;
+      opacity: 0;
+      animation: floatHeart 8s linear infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .h1 { left: 8%; animation-delay: 0s; }
+    .h2 { left: 25%; animation-delay: 2s; }
+    .h3 { left: 48%; animation-delay: 4s; }
+    .h4 { left: 72%; animation-delay: 1s; }
+    .h5 { left: 90%; animation-delay: 3s; }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: .5; }
+      100% {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width:500px) {
+      .card {
+        padding: 24px 16px;
+        border-radius: 23px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .text {
+        font-size: 14.5px;
+        line-height: 1.9;
+      }
+
+      .read-area button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="floating-heart h1">♡</div>
+  <div class="floating-heart h2">♡</div>
+  <div class="floating-heart h3">♡</div>
+  <div class="floating-heart h4">♡</div>
+  <div class="floating-heart h5">♡</div>
+
+  <main class="container">
+    <section class="card">
+
+      <div class="heart">🤍</div>
+
+      <h1>buat kamu, sayanggg...</h1>
+      <p class="subtitle">
+        dengerin pelan-pelan yaaa, nggak perlu buru-buru bacanyaaa
+      </p>
+
+      <div class="music-box">
+
+        <div class="music-title">
+          🎵 musik buat nemenin kamu
+        </div>
+
+        <div class="music-controls">
+          <button class="music-button" id="musicBtn">
+            ▶ putar musik
+          </button>
+
+          <input
+            class="volume"
+            id="volume"
+            type="range"
+            min="0"
+            max="0.25"
+            step="0.01"
+            value="0.12"
+          >
+        </div>
+
+        <!-- MUSIK -->
+        <audio id="music" loop preload="auto">
+          <source
+            src="https://files.catbox.moe/h97r6r.mp3"
+            type="audio/mpeg"
+          >
+        </audio>
+
+        <div class="small-note">
+          musiknya pelan yaaa supaya suara bacaan tetap kedengeran 🤍
+        </div>
+
+      </div>
+
+      <div class="read-area">
+        <button class="read-button" id="readBtn">
+          🎧 dengerin pesanku
+        </button>
+
+        <button class="read-button secondary" id="stopBtn">
+          ■ berhenti
+        </button>
+      </div>
+
+      <div class="text" id="text">
+
+        <p class="paragraph">
+          aku mau jelasin dari awal yaaa sayanggg, bukan karena aku mau nyari siapa yang salah atau mau bikin kamu merasa bersalahhh, aku cuma pengin kamu ngerti kenapa semalam aku bisa tiba-tiba bete dan kenapa akhirnya aku bilang mau tidur cepettt...
+        </p>
+
+        <p class="paragraph">
+          semalem pas kamu ngirim video itu terus kamu bilang "salkir", jujur aku langsung kepikiran macem-macemmm sayanggg. aku nggak tau kenapa, mungkin karena aku emang gampang cemburuan kalau soal begituuu. aku jadi mikir "ohh jangan-jangan kamu suka sama cowo itu" padahal belum tentu juga kan sayanggg. aku sadar mungkin aku salah nangkep, tapi waktu itu perasaan aku langsung berubah jadi cemburuuu dan akhirnya aku bete sama kamuuu...
+        </p>
+
+        <p class="paragraph">
+          aku sempet ngambek juga, iyaaa aku akuinnn. bukan karena aku benci sama kamu atau aku mau marah-marah sama kamuuu, tapi karena aku cemburuuu sayanggg. kadang kalau aku cemburu aku malah jadi diem dan bete sendiri, bukannya ngomong baik-baik. aku juga sadar itu bukan cara yang paling baikkk, makanya aku minta maaf yaaa sayanggg kalau sikap aku semalem bikin kamu nggak nyaman atau bikin kamu mikir macem-macemmm...
+        </p>
+
+        <p class="paragraph">
+          terus setelah itu aku bilang mau tidur cepettt. tapi aku pengin kamu tauuu sayanggg, aku tidur cepet itu bukan karena aku males ngobrol sama kamu, bukan karena aku bosen sama kamu, dan bukan juga karena aku sengaja mau ninggalin kamu gara-gara aku bete sama kamu. aku bener-bener capek bangettt sayanggg...
+        </p>
+
+        <p class="paragraph">
+          kemarin aku dari sekolah ada kegiatan lomba agustusan, aku lumayan lama di lapangan dan kepanasan, terus pas pulang aku sempet tidur tapi cuma sebentarr. badan aku udah capek bangettt, mata juga ngantuk bangettt, makanya aku izin tidur cepet. jadi kalau semalem kamu ngerasa aku tiba-tiba ninggalin kamu atau berubah karena aku cemburu, aku minta maaf yaaa sayanggg. aku bener-bener nggak ada maksud buat bikin kamu ngerasa kayak gituuu...
+        </p>
+
+        <p class="paragraph">
+          aku malah kepikiran sampai sekaranggg. aku takut kamu jadi kesel sama aku, takut kamu ngerasa aku aneh karena cemburu cuma gara-gara hal kayak gituuu. aku juga takut kamu malah jadi capek menghadapi sikap aku yang kadang suka overthinking dan gampang cemburuuu. makanya aku tadi sampai minta maaf ke kamuuu, siapa tau memang ada sesuatu dari sikap aku yang bikin kamu sakit hati atau nggak nyaman, sayanggg...
+        </p>
+
+        <p class="paragraph">
+          tapi waktu kamu bilang nggak ada salah, aku malah makin bingunggg. aku nggak tau kamu sebenernya lagi kenapa sekaranggg. aku nggak tau kamu lagi capek, lagi kesel, lagi butuh waktu sendiri, atau mungkin kamu masih kepikiran tentang semalemmm. aku cuma takut kalau kamu diem kayak gini aku malah jadi mikirin yang aneh-anehhh sayanggg...
+        </p>
+
+        <p class="paragraph">
+          apalagi aku udah ngirim chat panjang terus kamu belum baca, padahal aku sempet lihat kamu terakhir online setelah aku kirimmm. jujur aku langsung kepikiran macem-macemmm. aku takut kamu udah capek sama aku, takut kamu udah bosen sama aku, takut kamu ngerasa hubungan kita malah bikin kamu capekkk. padahal aku sendiri nggak mau mikir kayak gituuu, tapi aku juga nggak bisa bohong kalau aku kepikiran bangettt sayanggg...
+        </p>
+
+        <p class="paragraph">
+          aku nggak bermaksud buat maksa kamu harus langsung bales chat aku kokkk. kalau kamu memang lagi capek, istirahat duluu. kalau kamu lagi butuh waktu sendiri, ambil waktu kamu duluuu. aku bakal coba ngertiinnn. aku cuma pengin kamu jangan sampai mikir kalau aku marah atau menjauh dari kamu cuma karena kejadian semalemmm.
+        </p>
+
+        <p class="paragraph">
+          aku sayang sama kamuuu sayanggg. kalau aku cemburu itu bukan berarti aku nggak percaya sama kamu, aku cuma takut kehilangan kamuuu. mungkin caraku menunjukkan rasa cemburu kadang masih salah, kadang malah bikin aku jadi bete dan diemmm. tapi aku bener-bener nggak pernah punya niat buat bikin kamu sakit hati atau bikin kamu merasa nggak disayanggg...
+        </p>
+
+        <p class="paragraph">
+          aku juga nggak mau kamu ngerasa harus selalu ngertiin aku sementara aku nggak pernah berusaha ngerti kamu. aku mau belajar juga sayanggg. kalau ada sikap aku yang bikin kamu nggak nyaman, bilang ke aku yaaa. kalau kamu kesel sama aku, bilang. kalau kamu capek, bilang. kalau kamu butuh waktu sendiri, bilang juga. aku mungkin nggak selalu langsung ngerti, tapi aku bakal berusaha buat ngertiinnn.
+        </p>
+
+        <p class="paragraph">
+          dan kalau ternyata sekarang kamu memang lagi capek sama semuanya, aku nggak akan maksa kamu buat langsung baik-baik ajaaa. aku cuma berharap kamu jangan menyimpan semuanya sendirian. kalau kamu udah siap, ceritain ke aku yaaa sayanggg. aku lebih milih kamu jujur sama aku daripada aku harus terus-terusan nebak sendiri apa yang ada di pikiran kamuuu...
+        </p>
+
+        <p class="paragraph">
+          aku juga minta maaf yaaa sayanggg karena semalem aku sempet ngambek cuma gara-gara aku cemburu. aku tau mungkin dari sudut pandang kamu itu hal kecil, tapi waktu itu aku bener-bener kebawa perasaan. aku masih belajar buat ngontrol rasa cemburu aku supaya nggak malah jadi masalah buat kitaaa...
+        </p>
+
+        <p class="paragraph">
+          dan satu lagi sayanggg, jangan sampai kamu mikir aku tidur cepet semalem karena aku udah nggak mau ngobrol sama kamu. aku tidur karena aku bener-bener capekkk. kalau aku nggak capek, aku juga pasti masih pengin ngobrol sama kamu seperti biasaaa. aku nggak pernah bermaksud ninggalin kamu dalam keadaan kamu lagi butuh aku atau lagi pengin ngobrol sama akuuu...
+        </p>
+
+        <p class="paragraph">
+          aku cuma pengin kita baik-baik ajaaa sayanggg. aku nggak mau gara-gara satu kejadian kecil kita malah jadi saling diem dan sama-sama kepikiran. aku masih sayang sama kamu, masih peduli sama kamu, dan masih pengin hubungan kita baik-baik ajaaa...
+        </p>
+
+        <p class="paragraph">
+          jadi kalau sekarang kamu lagi butuh waktu, gapapaa sayanggg. aku tunggu kamu sampai kamu siap. aku nggak akan maksa kamu buat langsung cerita atau langsung balas. tapi kalau nanti kamu udah siap ngobrol, aku di sini yaaa. aku masih mau dengerin kamu, masih mau ngerti kamu, dan masih mau memperbaiki apa pun yang mungkin bikin kamu nggak nyaman sama aku...
+        </p>
+
+        <p class="paragraph">
+          aku sayang kamuuu, sayanggg. benerannn. jangan sampai kamu mikir aku berubah cuma karena semalem aku cemburu dan tidur cepettt. aku masih aku yang samaaa, yang masih sayang sama kamu, masih takut kehilangan kamu, dan masih pengin terus bareng sama kamuuu...
+        </p>
+
+        <p class="paragraph">
+          maafin aku yaaa sayanggg kalau semalem sikap aku bikin kamu kepikiran atau bikin kamu ngerasa aku menjauh. aku nggak bermaksud kayak gituuu. aku cuma anaknya gampang cemburu kalau udah soal kamuuu, terus kebetulan kemarin badanku juga lagi capek bangettt. jadi semuanya kebawa sampai aku akhirnya diem dan tidur cepettt...
+        </p>
+
+        <p class="paragraph">
+          aku harap setelah kamu baca ini kamu nggak mikir yang aneh-anehhh lagi yaaa sayanggg. aku nggak bosen sama kamu, aku nggak males sama kamu, aku nggak berubah sama kamu. aku masih sayanggg, masih peduliii, dan masih pengin kamu ada di sini sama akuuu...
+        </p>
+
+        <p class="paragraph">
+          dan sayanggg, satu hal lagi yang pengin aku bilang... jangan sedih terus yaaa. aku tahu mungkin kamu lagi banyak pikiran, mungkin ada hal yang bikin kamu sakit hati atau bikin kamu nangis, tapi kamu nggak harus kuat sendirian terusss. kalau kamu capek, istirahat yaaa sayanggg. kalau kamu pengin nangis, nggak apa-apa, tapi jangan sampai kamu nyakitin diri kamu sendiri dengan terus-terusan kepikiran sampai nggak tidurrr...
+        </p>
+
+        <p class="paragraph">
+          semalem kamu sampai nangis dan belum tidur sampai jam 3, jujur aku juga nggak enak banget dengernyaaa sayanggg. aku pengin kamu jaga diri kamu juga. aku nggak mau kamu kurang tidur cuma gara-gara terlalu banyak mikirin semuanya sendirian. kalau ada yang bikin kamu sedih, pelan-pelan ajaaa. nggak harus selesai semuanya malam itu jugaaa...
+        </p>
+
+        <p class="paragraph">
+          aku mungkin nggak selalu bisa langsung tahu apa yang kamu rasain, tapi aku mau belajar buat lebih ngerti kamu sayanggg. jadi kalau kamu lagi sedih, jangan merasa kamu sendirian yaaa. kamu boleh cerita ke aku. kamu boleh bilang kalau kamu capek. kamu boleh bilang kalau kamu butuh waktu. aku nggak akan marah cuma karena kamu lagi nggak baik-baik ajaaa...
+        </p>
+
+        <p class="paragraph">
+          jadi sekarang jangan nangis terus yaaa sayanggg. jangan begadang sampai pagi lagiii. istirahat yang cukup, minum air, tenangin pikiran kamu, terus besok coba senyum lagi yaaa. aku pengin lihat kamu baik-baik ajaaa. aku pengin kamu bisa ngerasa tenang lagi, bukan malah makin kepikiran gara-gara aku...
+        </p>
+
+        <p class="paragraph">
+          kalau kamu udah siap, ngobrol sama aku yaaa sayanggg. pelan-pelan ajaaa, nggak perlu buru-buruuu. aku cuma pengin denger dari kamu langsung tentang apa yang kamu rasainnn. aku nggak mau kita sama-sama diem dan sama-sama sakit hati padahal sebenarnya kita masih saling sayanggg...
+        </p>
+
+        <p class="paragraph">
+          aku sayang kamuuu banyak-banyakk sayanggg 🤍 aku masih di sini kokkk. nggak ke mana-manaaa. jadi kamu istirahat yang cukup yaaa, jangan terlalu keras sama diri kamu sendiri. kita pelan-pelan ajaaa, yang penting kita sama-sama mau ngerti dan jaga satu sama lainnn...
+        </p>
+
+      </div>
+
+      <div class="footer">
+        🤍 dari aku yang masih sayang sama kamuuu 🤍<br>
+        jangan sedih lagi yaaa sayanggg...
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const music = document.getElementById("music");
+    const musicBtn = document.getElementById("musicBtn");
+    const volume = document.getElementById("volume");
+    const readBtn = document.getElementById("readBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const paragraphs = [...document.querySelectorAll(".paragraph")];
+
+    let currentIndex = 0;
+    let isReading = false;
+    let voices = [];
+
+    // Musik default 12%
+    music.volume = 0.12;
+
+    volume.addEventListener("input", () => {
+      music.volume = Number(volume.value);
+    });
+
+    musicBtn.addEventListener("click", async () => {
+      try {
+        if (music.paused) {
+          await music.play();
+          musicBtn.textContent = "⏸ jeda musik";
+        } else {
+          music.pause();
+          musicBtn.textContent = "▶ putar musik";
+        }
+      } catch (error) {
+        alert("tekan tombolnya sekali lagi yaaa 🤍");
+      }
+    });
+
+    music.addEventListener("play", () => {
+      musicBtn.textContent = "⏸ jeda musik";
+    });
+
+    music.addEventListener("pause", () => {
+      musicBtn.textContent = "▶ putar musik";
+    });
+
+    function loadVoices() {
+      voices = speechSynthesis.getVoices();
+    }
+
+    loadVoices();
+
+    if ("speechSynthesis" in window) {
+      speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function getIndonesianVoice() {
+      return (
+        voices.find(v => v.lang?.toLowerCase().startsWith("id")) ||
+        voices.find(v => v.lang?.toLowerCase().startsWith("en")) ||
+        voices[0] ||
+        null
+      );
+    }
+
+    function clearHighlight() {
+      paragraphs.forEach(p => p.classList.remove("active"));
+    }
+
+    function speakParagraph(index) {
+      if (!isReading) return;
+
+      if (index >= paragraphs.length) {
+        isReading = false;
+        currentIndex = 0;
+        clearHighlight();
+        readBtn.textContent = "🎧 dengerin pesanku";
+        return;
+      }
+
+      currentIndex = index;
+
+      clearHighlight();
+      paragraphs[index].classList.add("active");
+
+      paragraphs[index].scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+      const utterance = new SpeechSynthesisUtterance(
+        paragraphs[index].innerText
+      );
+
+      utterance.lang = "id-ID";
+      utterance.rate = 0.88;
+      utterance.pitch = 1.02;
+      utterance.volume = 1;
+
+      const voice = getIndonesianVoice();
+
+      if (voice) {
+        utterance.voice = voice;
+      }
+
+      utterance.onend = () => {
+        if (isReading) {
+          setTimeout(() => {
+            speakParagraph(index + 1);
+          }, 300);
+        }
+      };
+
+      utterance.onerror = () => {
+        if (isReading) {
+          speakParagraph(index + 1);
+        }
+      };
+
+      speechSynthesis.speak(utterance);
+    }
+
+    async function startReading() {
+      if (!("speechSynthesis" in window)) {
+        alert("browser kamu belum mendukung suara otomatis yaaa 🤍");
+        return;
+      }
+
+      speechSynthesis.cancel();
+
+      isReading = true;
+      currentIndex = 0;
+      readBtn.textContent = "⏸ sedang membacakan...";
+
+      try {
+        if (music.paused) {
+          await music.play();
+        }
+      } catch (error) {
+        // Kalau autoplay diblokir browser,
+        // TTS tetap berjalan.
+      }
+
+      speakParagraph(0);
+    }
+
+    function stopReading() {
+      isReading = false;
+      currentIndex = 0;
+
+      speechSynthesis.cancel();
+      clearHighlight();
+
+      readBtn.textContent = "🎧 dengerin pesanku";
+    }
+
+    readBtn.addEventListener("click", () => {
+
+      if (isReading) {
+        speechSynthesis.pause();
+        isReading = false;
+        readBtn.textContent = "▶ lanjut bacaan";
+        return;
+      }
+
+      if (
+        speechSynthesis.paused &&
+        currentIndex < paragraphs.length
+      ) {
+        isReading = true;
+        speechSynthesis.resume();
+        readBtn.textContent = "⏸ sedang membacakan...";
+        return;
+      }
+
+      startReading();
+    });
+
+    stopBtn.addEventListener("click", stopReading);
+
+    window.addEventListener("beforeunload", () => {
+      speechSynthesis.cancel();
+    });
+  </script>
+
+</body>
+</html>
